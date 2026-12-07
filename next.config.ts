@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
     return [
       // 앱 링크(/app/…)를 앱이 없는 기기에서 열면 스토어로 — /go 가 기기별 스토어·출처 꼬리표를 붙인다(2026-10-23)
       { source: "/app/:path*", destination: "/go?c=applink-web", permanent: false },
+      // 영어 음식 가이드(noindex)는 만들지 않고 한국어판으로 (2026-12-07 Vercel CPU 한도 정지 재발 방지)
+      { source: "/en/guide/nutrition/:id(kfda_\\d+|comp_\\d+|usda_\\d+)", destination: "/guide/nutrition/:id", permanent: true },
       // 빈 Shop(Coming Soon) → 제품 페이지 (2026-10-08)
       { source: "/shop", destination: "/products", permanent: true },
       { source: "/en/shop", destination: "/en/products", permanent: true },

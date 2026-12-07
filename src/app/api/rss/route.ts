@@ -2,7 +2,7 @@ import { getPostsFromCache, Post } from "@/lib/notion";
 
 // 블로그 RSS 2.0 (네이버 서치어드바이저 RSS 제출용, 2026-09-20). /rss.xml·/feed.xml → next.config rewrite
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = false; // 데이터(코드·posts-cache)는 빌드 때만 바뀐다 — 주기 재렌더는 같은 쪽을 다시 그리는 CPU 낭비(2026-12-07)
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://coreviafitness.com";
 

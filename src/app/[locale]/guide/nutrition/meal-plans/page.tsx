@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/lib/i18n";
 import MealPlansClient from "./client";
 
-export const revalidate = 604800;
+export const revalidate = false; // 데이터(코드·posts-cache)는 빌드 때만 바뀐다 — 주기 재렌더는 같은 쪽을 다시 그리는 CPU 낭비(2026-12-07)
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://coreviafitness.com";

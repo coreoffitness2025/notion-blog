@@ -3,7 +3,7 @@ import { getPostsFromCache, Post } from "@/lib/notion";
 // llms.txt — 생성형 AI(ChatGPT·Perplexity·Claude)가 사이트 구조를 파악할 때 읽는 파일.
 // /llms.txt → next.config rewrite. 사이트맵·RSS 와 같은 방식으로 빌드 때 생성된다. (2026-09-21)
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = false; // 데이터(코드·posts-cache)는 빌드 때만 바뀐다 — 주기 재렌더는 같은 쪽을 다시 그리는 CPU 낭비(2026-12-07)
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://coreviafitness.com";
 

@@ -20,8 +20,13 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://coreviafitness.com";
 
 // ── Static Params: top 200 pre-generated, rest on-demand ISR ──
+// 12/7: 하루마다 재렌더(revalidate 1일)를 끈다 — 데이터는 빌드 때만 바뀐다. 11/13 Vercel Hobby Active CPU 한도 초과로
+// 사이트 전체가 정지됐다(크롤러가 1.1만 쪽을 요청 때 렌더·매일 재렌더·배포마다 캐시 초기화, 위키 channel/blog-site §12/7).
+// 영어판은 noindex 라 next.config 에서 한국어판으로 보낸다(요청 때 렌더 안 함).
+// 전량 사전 생성은 안 한다 — 쪽당 출력 ~190KB·파일 10개라 5.7천 쪽이면 배포가 1GB·5.7만 파일(12/7 로컬 빌드 실측).
+// 참고: 부모 locale 별로 나눌 때 한쪽이라도 [] 를 돌려주면 Next 16.1 이 이 경로 전체를 하나도 안 만든다(12/7 실측).
 export const dynamicParams = true;
-export const revalidate = 86400; // 24h — nutrition data is stable
+export const revalidate = false;
 
 export function generateStaticParams() {
   // Import inline to avoid bundling entire DB in client

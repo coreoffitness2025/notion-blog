@@ -3,7 +3,7 @@ import HomeRenewal from "@/components/home/HomeRenewal";
 import BlogPreview from "@/components/BlogPreview";
 import { getPostsFromCache } from "@/lib/notion";
 
-export const revalidate = 86400;
+export const revalidate = false; // 데이터(코드·posts-cache)는 빌드 때만 바뀐다 — 주기 재렌더는 같은 쪽을 다시 그리는 CPU 낭비(2026-12-07)
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://coreviafitness.com";
