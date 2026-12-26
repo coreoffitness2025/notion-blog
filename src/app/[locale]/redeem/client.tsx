@@ -37,9 +37,8 @@ type Result = {
  * 스타트팩·체중계 주문은 메일 링크가 `주문번호-SP` / `주문번호-SC` 로 온다
  * (허브 naver_orders_sync.py 의 suffix — 같은 주문의 전자책 단품과 문서 키가 겹치지 않게).
  */
-const looksLikeOrderNo = (v: string) => /^\d[\d\s-]{7,}(?:-?(?:SP|SC))?$/i.test(v.trim());
-/** 체중계(-SC) 주문에는 전자책이 없다 → PDF 메일 칸을 띄우지 않는다 */
-const isScaleOrder = (v: string) => /SC$/i.test(v.trim());
+// 2026-12-27: 위탁 세트·낱개(-CS·-C2…-CP)도 주문번호로 본다 — 예전엔 SP|SC 만 받아 이름·이메일 칸이 안 떠서 못 받았다.
+const looksLikeOrderNo = (v: string) => /^\d[\d\s-]{7,}(?:-?[A-Z][A-Z0-9])?$/i.test(v.trim());
 
 export default function RedeemClient({ initialCode = "" }: { initialCode?: string }) {
   const { user, loading } = useAuth();
@@ -55,7 +54,8 @@ export default function RedeemClient({ initialCode = "" }: { initialCode?: strin
   const [proEmail, setProEmail] = useState("");
 
   const isOrder = looksLikeOrderNo(code);
-  const hasEbook = isOrder && !isScaleOrder(code);
+  // 전자책 안내는 서버가 PDF 링크를 돌려준 주문(전자책·스타트 팩)에만 — 체중계·위탁 세트 주문번호는 맨 번호라 코드 모양으로 못 가른다
+  const hasEbook = isOrder && Boolean(result?.downloadUrl);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
