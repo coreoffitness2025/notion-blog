@@ -72,6 +72,9 @@ export default function RedeemClient({ initialCode = "" }: { initialCode?: strin
         // 2026-10-08 대표: 전자책은 **주문 때 스마트스토어에 적은 이메일**로 이미 간다(그 메일에 이 페이지 링크가 있다).
         // 이 페이지는 Pro 등록만 한다 — 내려받기·재발송 없음(deliverTo 를 보내지 않는다).
         proEmail: proEmail.trim() || undefined,
+        // 2026-12-31: 위탁 세트(Pro 1개월+전자책 포함)는 주문 옵션에 이메일이 없다 — 주문번호로 받을 때는
+        // Pro 받을 이메일을 전자책 받을 주소로도 넘긴다. 같은 주소로 이미 받았으면 허브가 다시 보내지 않는다.
+        deliverTo: isOrder ? (proEmail.trim() || user?.email || undefined) : undefined,
       });
       setResult(data);
     } catch (err) {
@@ -110,7 +113,9 @@ export default function RedeemClient({ initialCode = "" }: { initialCode?: strin
         </div>
         {hasEbook && (
           <p className="px-1 text-sm leading-6 text-gray-600">
-            전자책 PDF는 주문하실 때 적어 주신 이메일로 보내 드렸습니다. 보이지 않으면 스팸함을 확인해 주시고,
+            {result.mailQueued
+              ? <>전자책 PDF를 <b>{proEmail.trim() || user?.email}</b>(으)로 10분 안에 보내 드립니다. 보이지 않으면 스팸함을 확인해 주시고,</>
+              : <>전자책 PDF는 주문하실 때 적어 주신 이메일로 보내 드렸습니다. 보이지 않으면 스팸함을 확인해 주시고,</>}
             그래도 없으면 주문번호와 함께 support@coreviafitness.com 으로 알려 주세요.
           </p>
         )}
